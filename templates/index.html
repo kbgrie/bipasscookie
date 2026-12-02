@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roblox Bulk Cookie Bypass</title>
+  <title>Roblox Cookie Bypass</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -126,9 +126,11 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      align-items: center;
     }
 
-    button {
+    button,
+    .btn-upload {
       appearance: none;
       border: 1px solid transparent;
       border-radius: 9px;
@@ -140,6 +142,7 @@
       align-items: center;
       gap: 6px;
       transition: all 0.15s ease;
+      margin-bottom: 0;
     }
 
     button:disabled {
@@ -156,14 +159,17 @@
       background: var(--accent-hover);
     }
 
-    .btn-secondary {
+    .btn-secondary,
+    .btn-upload {
       background: var(--surface-2);
       color: var(--text);
       border-color: var(--border);
     }
 
-    .btn-secondary:hover:not(:disabled) {
+    .btn-secondary:hover:not(:disabled),
+    .btn-upload:hover {
       background: #222d45;
+      border-color: var(--accent);
     }
 
     .btn-success {
@@ -358,7 +364,7 @@
     <div class="card">
       <label for="accountsInput">Danh sách tài khoản đầu vào</label>
       <div class="hint">
-        Mỗi dòng một tài khoản: <code>username:password:cookie_old</code> (hỗ trợ an toàn nếu username hoặc password chứa dấu <code>:</code>).
+        Dán trực tiếp hoặc tải file <code>.txt</code> (mỗi dòng <code>username:password:cookie_old</code>, hỗ trợ nếu username hoặc password có dấu <code>:</code>).
       </div>
       <textarea
         id="accountsInput"
@@ -367,6 +373,8 @@
       <div class="actions">
         <div class="btn-group">
           <button type="button" id="btnRun" class="btn-primary">Chạy Bypass</button>
+          <label for="fileInput" class="btn-upload">Tải file .txt</label>
+          <input type="file" id="fileInput" accept=".txt,text/plain" hidden />
           <button type="button" id="btnClear" class="btn-secondary">Xóa nhập</button>
         </div>
 
@@ -417,7 +425,10 @@
   </div>
 
   <script>
+    const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5MB
+
     const accountsInput = document.getElementById("accountsInput");
+    const fileInput = document.getElementById("fileInput");
     const btnRun = document.getElementById("btnRun");
     const btnClear = document.getElementById("btnClear");
     const btnCopyAll = document.getElementById("btnCopyAll");
@@ -450,6 +461,42 @@
       errorBox.textContent = msg;
       errorBox.style.display = msg ? "block" : "none";
     }
+
+    fileInput.addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (file.size > MAX_FILE_BYTES) {
+        showError("File vượt quá giới hạn 5MB.");
+        fileInput.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const content = typeof reader.result === "string" ? reader.result : "";
+        if (!content.trim()) {
+          showError("File đã chọn không có nội dung.");
+          fileInput.value = "";
+          return;
+        }
+
+        showError("");
+        const current = accountsInput.value.trim();
+        accountsInput.value = current
+          ? `${current}\n${content.trim()}`
+          : content.trim();
+
+        const lineCount = accountsInput.value.split(/\r?\n/).filter((l) => l.trim()).length;
+        statusText.textContent = `Đã nạp từ ${file.name} (${lineCount} dòng)`;
+        fileInput.value = "";
+      };
+      reader.onerror = () => {
+        showError("Không thể đọc file đã chọn.");
+        fileInput.value = "";
+      };
+      reader.readAsText(file, "utf-8");
+    });
 
     async function copyText(text, triggerBtn) {
       try {
@@ -570,6 +617,7 @@
 
     btnClear.addEventListener("click", () => {
       accountsInput.value = "";
+      fileInput.value = "";
       showError("");
       resultsArea.style.display = "none";
       latestSuccessLines = [];
