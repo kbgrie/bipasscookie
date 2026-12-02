@@ -1,406 +1,615 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bypass Cookie - 3TN HUB</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
+  <title>Roblox Bulk Cookie Bypass</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --border: #263148;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 60px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 190px;
+      resize: vertical;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #222d45;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #062117;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-copy-sm {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .btn-copy-sm:hover {
+      border-color: var(--accent);
+    }
+
+    .status-bar {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .spinner.active {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
       }
     }
-  </script>
-  <style>
-    body {
-      background-color: #09090b;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
-      color: #e4e4e7;
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
     }
-    .glass-card {
-      background: rgba(17, 17, 21, 0.78);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
-    textarea::-webkit-scrollbar,
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
     }
-    textarea::-webkit-scrollbar-track,
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
+
+    .stat-value.ok {
+      color: var(--success);
     }
-    textarea::-webkit-scrollbar-thumb,
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #27272a;
-      border-radius: 9999px;
+
+    .stat-value.fail {
+      color: var(--danger);
     }
-    textarea::-webkit-scrollbar-thumb:hover,
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #3f3f46;
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 10px;
+    }
+
+    .section-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      word-break: break-all;
+    }
+
+    .result-item.ok {
+      background: var(--success-bg);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #d1fae5;
+    }
+
+    .result-item.fail {
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      color: #fecaca;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+    }
+
+    .fail-line {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+
+    .empty-note {
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+
+    #resultsArea {
+      display: none;
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
-
-  <!-- Top Navbar -->
-  <header class="sticky top-0 z-30 border-b border-white/[0.06] bg-[#09090b]/80 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-semibold text-base tracking-tight text-white">Cookie Refresher</h1>
-            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              24/7 ONLINE
-            </span>
-          </div>
-          <p class="text-xs text-zinc-400">Roblox IP-Lock Bypass & Bulk Session Rotator</p>
-        </div>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Roblox Cookie Bypass</h1>
+        <p>Xử lý hàng loạt theo chuẩn <code>user:pass:cookie(old)</code></p>
       </div>
+      <div class="badge">Tối đa {{ max_accounts }} acc / lượt</div>
     </div>
-  </header>
 
-  <!-- Main Workspace -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div class="card">
+      <label for="accountsInput">Danh sách tài khoản đầu vào</label>
+      <div class="hint">
+        Mỗi dòng một tài khoản: <code>username:password:cookie_old</code> (hỗ trợ an toàn nếu username hoặc password chứa dấu <code>:</code>).
+      </div>
+      <textarea
+        id="accountsInput"
+        placeholder="user1:pass1:_|WARNING:-DO-NOT-SHARE-THIS.--Sharing-this-will-allow-someone-to-log-in-as-you-and-to-steal-your-ROBUX-and-items.|...&#10;user2:p@ss:word:_|WARNING:-DO-NOT-SHARE-THIS..."></textarea>
 
-    <!-- Stats Row -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="glass-card rounded-2xl p-4">
-        <div class="text-xs text-zinc-400 font-medium">Tổng tài khoản</div>
-        <div id="statTotal" class="text-2xl font-bold font-mono text-white mt-1">0</div>
-      </div>
-      <div class="glass-card rounded-2xl p-4">
-        <div class="text-xs text-zinc-400 font-medium">Thành công (OK)</div>
-        <div id="statOk" class="text-2xl font-bold font-mono text-emerald-400 mt-1">0</div>
-      </div>
-      <div class="glass-card rounded-2xl p-4">
-        <div class="text-xs text-zinc-400 font-medium">Thất bại (FAIL)</div>
-        <div id="statFail" class="text-2xl font-bold font-mono text-rose-400 mt-1">0</div>
-      </div>
-      <div class="glass-card rounded-2xl p-4">
-        <div class="text-xs text-zinc-400 font-medium">Tiến độ</div>
-        <div class="flex items-center justify-between mt-1">
-          <span id="statPercent" class="text-2xl font-bold font-mono text-indigo-400">0%</span>
-          <span id="statProgressText" class="text-xs font-mono text-zinc-500">0 / 0</span>
+      <div class="actions">
+        <div class="btn-group">
+          <button type="button" id="btnRun" class="btn-primary">Chạy Bypass</button>
+          <button type="button" id="btnClear" class="btn-secondary">Xóa nhập</button>
         </div>
-        <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden mt-2">
-          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 w-0 transition-all duration-300"></div>
+
+        <div class="status-bar">
+          <span class="spinner" id="spinner"></span>
+          <span id="statusText">Sẵn sàng</span>
         </div>
       </div>
     </div>
 
-    <!-- Input & Controls Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div id="errorBox" class="alert-error"></div>
 
-      <!-- Left Column: Accounts & Proxies -->
-      <div class="lg:col-span-7 space-y-5">
+    <div id="resultsArea" class="card">
+      <div class="meta-row">
+        <span id="metaTime">Thời gian: -</span>
+        <span id="metaDiscord">Discord: -</span>
+      </div>
 
-        <!-- Accounts Card -->
-        <div class="glass-card rounded-2xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-sm font-semibold text-white">Danh sách Accounts</h2>
-              <p class="text-xs text-zinc-400">Định dạng mỗi dòng: <code class="font-mono text-indigo-300">user:pass:cookie</code></p>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="accCountBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-300 border border-white/[0.06]">0 dòng</span>
-              <label class="cursor-pointer px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/[0.08] transition">
-                Tải file .txt
-                <input id="accFileInput" type="file" accept=".txt" class="hidden" />
-              </label>
-            </div>
-          </div>
-          <textarea id="accountsInput" rows="7" spellcheck="false"
-            placeholder="username1:password1:_|WARNING:-DO-NOT-SHARE-THIS.--Sharing-this-will-allow-someone-to-log-in-as-you-and-to-steal-your-ROBUX-and-items.|_..."
-            class="w-full rounded-xl bg-[#0b0b0e] border border-white/[0.08] focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20 outline-none p-3.5 font-mono text-xs text-zinc-200 placeholder:text-zinc-600 transition resize-y"></textarea>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total accounts</div>
+          <div class="stat-value" id="statTotal">0</div>
         </div>
-
-        <!-- Proxies Card -->
-        <div class="glass-card rounded-2xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-sm font-semibold text-white">Danh sách Proxies</h2>
-              <p class="text-xs text-zinc-400">Hỗ trợ <code class="font-mono text-zinc-300">http/socks5://user:pass@host:port</code>, <code class="font-mono text-zinc-300">host:port:user:pass</code>, <code class="font-mono text-zinc-300">host:port</code></p>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="proxyCountBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-300 border border-white/[0.06]">0 proxy</span>
-              <label class="cursor-pointer px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/[0.08] transition">
-                Tải file .txt
-                <input id="proxyFileInput" type="file" accept=".txt" class="hidden" />
-              </label>
-            </div>
-          </div>
-          <textarea id="proxiesInput" rows="4" spellcheck="false"
-            placeholder="192.168.1.1:8080:user:pass&#10;socks5://user:pass@10.0.0.2:1080"
-            class="w-full rounded-xl bg-[#0b0b0e] border border-white/[0.08] focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20 outline-none p-3.5 font-mono text-xs text-zinc-200 placeholder:text-zinc-600 transition resize-y"></textarea>
+        <div class="stat-box">
+          <div class="stat-label">Thành công</div>
+          <div class="stat-value ok" id="statSuccess">0</div>
         </div>
-
-        <!-- Execution Bar -->
-        <div class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center gap-5">
-            <div>
-              <label for="threadsInput" class="block text-xs text-zinc-400 mb-1">Số luồng (Threads)</label>
-              <input id="threadsInput" type="number" min="1" max="100" value="10"
-                class="w-24 rounded-xl bg-[#0b0b0e] border border-white/[0.08] focus:border-indigo-500 outline-none px-3 py-2 font-mono text-sm text-white" />
-            </div>
-
-            <label class="flex items-center gap-2.5 cursor-pointer select-none pt-4">
-              <input id="keepFailedCheckbox" type="checkbox"
-                class="w-4 h-4 rounded border-zinc-700 bg-zinc-900 text-indigo-500 focus:ring-indigo-500/30" />
-              <span class="text-xs text-zinc-300">Giữ lại acc lỗi trong output (--keep-failed)</span>
-            </label>
-          </div>
-
-          <button id="startBtn" type="button"
-            class="px-6 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-400 hover:to-violet-500 shadow-lg shadow-indigo-500/25 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
-            <svg id="startIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span id="startBtnText">Bắt đầu Refresh</span>
-          </button>
+        <div class="stat-box">
+          <div class="stat-label">Thất bại</div>
+          <div class="stat-value fail" id="statFailed">0</div>
         </div>
       </div>
 
-      <!-- Right Column: Live Terminal & Output -->
-      <div class="lg:col-span-5 space-y-5 flex flex-col">
-
-        <!-- Live Console -->
-        <div class="glass-card rounded-2xl p-5 flex flex-col h-[310px]">
-          <div class="flex items-center justify-between pb-3 border-b border-white/[0.06]">
-            <div class="flex items-center gap-2">
-              <div class="flex gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-              </div>
-              <span class="text-xs font-mono text-zinc-400 ml-2">console.log</span>
-            </div>
-            <button id="clearLogBtn" type="button" class="text-xs text-zinc-500 hover:text-zinc-300 transition">Xoá log</button>
-          </div>
-          <div id="logContainer" class="custom-scroll flex-1 overflow-y-auto pt-3 space-y-1.5 font-mono text-xs">
-            <div class="text-zinc-500">[READY] Sẵn sàng xử lý...</div>
-          </div>
+      <div class="section-header">
+        <h2 class="section-title">Thành công (<code>use:pass:cookie(new)</code>)</h2>
+        <div class="btn-group">
+          <button type="button" id="btnCopyAll" class="btn-secondary" disabled>Copy tất cả</button>
+          <button type="button" id="btnDownload" class="btn-success" disabled>Tải Accounts.txt</button>
         </div>
-
-        <!-- Output Refreshed -->
-        <div class="glass-card rounded-2xl p-5 flex-1 flex flex-col space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-sm font-semibold text-white">Output Refreshed</h2>
-              <p class="text-xs text-zinc-400">Tài khoản đã đổi cookie mới</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="copyOutputBtn" type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/[0.08] transition">
-                Copy
-              </button>
-              <button id="downloadOutputBtn" type="button"
-                class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition">
-                Tải .txt
-              </button>
-            </div>
-          </div>
-          <textarea id="outputArea" rows="6" readonly spellcheck="false"
-            placeholder="Kết quả user:pass:new_cookie sẽ hiển thị tại đây..."
-            class="w-full flex-1 rounded-xl bg-[#0b0b0e] border border-white/[0.08] p-3.5 font-mono text-xs text-emerald-300 placeholder:text-zinc-600 outline-none resize-none"></textarea>
-        </div>
-
       </div>
+      <div id="successList" class="result-list"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">Thất bại & Lý do lỗi</h2>
+      </div>
+      <div id="failedList" class="result-list"></div>
     </div>
-  </main>
+  </div>
 
   <script>
-    const accountsInput = document.getElementById('accountsInput');
-    const proxiesInput = document.getElementById('proxiesInput');
-    const accCountBadge = document.getElementById('accCountBadge');
-    const proxyCountBadge = document.getElementById('proxyCountBadge');
-    const threadsInput = document.getElementById('threadsInput');
-    const keepFailedCheckbox = document.getElementById('keepFailedCheckbox');
-    const startBtn = document.getElementById('startBtn');
-    const startBtnText = document.getElementById('startBtnText');
-    const logContainer = document.getElementById('logContainer');
-    const outputArea = document.getElementById('outputArea');
+    const accountsInput = document.getElementById("accountsInput");
+    const btnRun = document.getElementById("btnRun");
+    const btnClear = document.getElementById("btnClear");
+    const btnCopyAll = document.getElementById("btnCopyAll");
+    const btnDownload = document.getElementById("btnDownload");
+    const spinner = document.getElementById("spinner");
+    const statusText = document.getElementById("statusText");
+    const errorBox = document.getElementById("errorBox");
+    const resultsArea = document.getElementById("resultsArea");
 
-    const statTotal = document.getElementById('statTotal');
-    const statOk = document.getElementById('statOk');
-    const statFail = document.getElementById('statFail');
-    const statPercent = document.getElementById('statPercent');
-    const statProgressText = document.getElementById('statProgressText');
-    const progressBar = document.getElementById('progressBar');
+    const statTotal = document.getElementById("statTotal");
+    const statSuccess = document.getElementById("statSuccess");
+    const statFailed = document.getElementById("statFailed");
+    const metaTime = document.getElementById("metaTime");
+    const metaDiscord = document.getElementById("metaDiscord");
+    const successList = document.getElementById("successList");
+    const failedList = document.getElementById("failedList");
 
-    function countValidLines(text) {
-      return text.split(/\r?\n/).filter(l => l.trim() && !l.trim().startsWith('#')).length;
+    let latestSuccessLines = [];
+
+    function setLoading(isLoading, message = "") {
+      btnRun.disabled = isLoading;
+      btnClear.disabled = isLoading;
+      spinner.classList.toggle("active", isLoading);
+      if (message) {
+        statusText.textContent = message;
+      }
     }
 
-    accountsInput.addEventListener('input', () => {
-      accCountBadge.textContent = `${countValidLines(accountsInput.value)} dòng`;
-    });
-
-    proxiesInput.addEventListener('input', () => {
-      proxyCountBadge.textContent = `${countValidLines(proxiesInput.value)} proxy`;
-    });
-
-    document.getElementById('accFileInput').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      accountsInput.value = await file.text();
-      accountsInput.dispatchEvent(new Event('input'));
-    });
-
-    document.getElementById('proxyFileInput').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      proxiesInput.value = await file.text();
-      proxiesInput.dispatchEvent(new Event('input'));
-    });
-
-    function appendLog(tag, msg) {
-      const row = document.createElement('div');
-      let tagColor = 'text-zinc-400';
-      if (tag === 'OK') tagColor = 'text-emerald-400';
-      else if (tag === 'FAIL' || tag === 'ERROR') tagColor = 'text-rose-400';
-      else if (tag === 'WARN') tagColor = 'text-amber-400';
-      else if (tag === 'INFO' || tag === 'DONE') tagColor = 'text-indigo-400';
-
-      const tagSpan = document.createElement('span');
-      tagSpan.className = `font-semibold ${tagColor}`;
-      tagSpan.textContent = `[${tag}] `;
-
-      const msgSpan = document.createElement('span');
-      msgSpan.className = 'text-zinc-300 break-all';
-      msgSpan.textContent = msg;
-
-      row.appendChild(tagSpan);
-      row.appendChild(msgSpan);
-      logContainer.appendChild(row);
-      logContainer.scrollTop = logContainer.scrollHeight;
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = msg ? "block" : "none";
     }
 
-    document.getElementById('clearLogBtn').addEventListener('click', () => {
-      logContainer.innerHTML = '';
-    });
+    async function copyText(text, triggerBtn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const oldText = triggerBtn.textContent;
+        triggerBtn.textContent = "Đã copy";
+        setTimeout(() => {
+          triggerBtn.textContent = oldText;
+        }, 1200);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        const oldText = triggerBtn.textContent;
+        triggerBtn.textContent = "Đã copy";
+        setTimeout(() => {
+          triggerBtn.textContent = oldText;
+        }, 1200);
+      }
+    }
 
-    document.getElementById('copyOutputBtn').addEventListener('click', async () => {
-      if (!outputArea.value) return;
-      await navigator.clipboard.writeText(outputArea.value);
-      const btn = document.getElementById('copyOutputBtn');
-      const old = btn.textContent;
-      btn.textContent = 'Đã copy';
-      setTimeout(() => (btn.textContent = old), 1500);
-    });
+    function renderResults(data) {
+      latestSuccessLines = Array.isArray(data.success_list) ? data.success_list : [];
 
-    document.getElementById('downloadOutputBtn').addEventListener('click', () => {
-      if (!outputArea.value) return;
-      const blob = new Blob([outputArea.value], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'output_refreshed.txt';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
+      statTotal.textContent = data.total_accounts ?? 0;
+      statSuccess.textContent = data.success_count ?? 0;
+      statFailed.textContent = data.failed_count ?? 0;
+      metaTime.textContent = `Thời gian (GMT+7): ${data.timestamp || "-"}`;
 
-    let activeStream = null;
+      const discordStatus = data.discord && data.discord.status ? data.discord.status : "Không rõ";
+      metaDiscord.textContent = `Webhook: ${discordStatus}`;
 
-    startBtn.addEventListener('click', async () => {
-      if (activeStream) {
-        activeStream.close();
-        activeStream = null;
+      btnCopyAll.disabled = latestSuccessLines.length === 0;
+      btnDownload.disabled = latestSuccessLines.length === 0;
+
+      successList.innerHTML = "";
+      if (latestSuccessLines.length === 0) {
+        successList.innerHTML = '<div class="empty-note">Không có tài khoản nào thành công.</div>';
+      } else {
+        latestSuccessLines.forEach((lineStr) => {
+          const row = document.createElement("div");
+          row.className = "result-item ok";
+
+          const span = document.createElement("span");
+          span.textContent = lineStr;
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn-copy-sm";
+          copyBtn.textContent = "Copy";
+          copyBtn.addEventListener("click", () => copyText(lineStr, copyBtn));
+
+          row.appendChild(span);
+          row.appendChild(copyBtn);
+          successList.appendChild(row);
+        });
       }
 
-      startBtn.disabled = true;
-      startBtnText.textContent = 'Đang chạy...';
-      outputArea.value = '';
-      logContainer.innerHTML = '';
-      statOk.textContent = '0';
-      statFail.textContent = '0';
-      statPercent.textContent = '0%';
-      progressBar.style.width = '0%';
+      failedList.innerHTML = "";
+      const fails = Array.isArray(data.failed_list) ? data.failed_list : [];
+      if (fails.length === 0) {
+        failedList.innerHTML = '<div class="empty-note">Không có tài khoản lỗi.</div>';
+      } else {
+        fails.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "result-item fail";
 
-      try {
-        const res = await fetch('/api/start', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            accounts: accountsInput.value,
-            proxies: proxiesInput.value,
-            threads: parseInt(threadsInput.value, 10) || 10,
-            keep_failed: keepFailedCheckbox.checked
-          })
+          const content = document.createElement("div");
+          const lineTag = document.createElement("span");
+          lineTag.className = "fail-line";
+          lineTag.textContent = `Dòng ${item.line_number}`;
+
+          const userPart = item.username ? `${item.username}: ` : "";
+          const reasonPart = item.error || "Lỗi không xác định";
+
+          content.appendChild(lineTag);
+          content.appendChild(document.createTextNode(`${userPart}${reasonPart}`));
+
+          row.appendChild(content);
+          failedList.appendChild(row);
         });
+      }
 
+      resultsArea.style.display = "block";
+    }
+
+    btnRun.addEventListener("click", async () => {
+      showError("");
+      const text = accountsInput.value;
+      if (!text.trim()) {
+        showError("Vui lòng nhập danh sách tài khoản trước khi chạy.");
+        return;
+      }
+
+      setLoading(true, "Đang xử lý bypass hàng loạt...");
+      try {
+        const res = await fetch("/api/bypass", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ accounts_text: text }),
+        });
         const data = await res.json();
         if (!res.ok) {
-          appendLog('ERROR', data.error || 'Lỗi khởi tạo tiến trình');
-          startBtn.disabled = false;
-          startBtnText.textContent = 'Bắt đầu Refresh';
+          showError(data.error || "Có lỗi xảy ra khi xử lý.");
+          setLoading(false, "Lỗi");
           return;
         }
+        renderResults(data);
+        setLoading(false, `Hoàn tất (${data.success_count}/${data.total_accounts} thành công)`);
+      } catch {
+        showError("Không thể kết nối tới server.");
+        setLoading(false, "Lỗi kết nối");
+      }
+    });
 
-        const total = data.total || 0;
-        statTotal.textContent = total;
-        statProgressText.textContent = `0 / ${total}`;
+    btnClear.addEventListener("click", () => {
+      accountsInput.value = "";
+      showError("");
+      resultsArea.style.display = "none";
+      latestSuccessLines = [];
+      statusText.textContent = "Sẵn sàng";
+    });
 
-        activeStream = new EventSource(`/api/stream/${data.job_id}`);
+    btnCopyAll.addEventListener("click", () => {
+      if (!latestSuccessLines.length) return;
+      copyText(latestSuccessLines.join("\n"), btnCopyAll);
+    });
 
-        activeStream.onmessage = (event) => {
-          const payload = JSON.parse(event.data);
-
-          if (payload.type === 'log') {
-            appendLog(payload.tag, payload.msg);
-            if (typeof payload.done === 'number') {
-              statOk.textContent = payload.ok;
-              statFail.textContent = payload.fail;
-              const pct = total > 0 ? Math.round((payload.done / total) * 100) : 0;
-              statPercent.textContent = `${pct}%`;
-              statProgressText.textContent = `${payload.done} / ${total}`;
-              progressBar.style.width = `${pct}%`;
-            }
-          } else if (payload.type === 'done') {
-            appendLog(payload.tag, payload.msg);
-            outputArea.value = (payload.results || []).join('\n');
-            activeStream.close();
-            activeStream = null;
-            startBtn.disabled = false;
-            startBtnText.textContent = 'Bắt đầu Refresh';
-          }
-        };
-
-        activeStream.onerror = () => {
-          if (activeStream) {
-            activeStream.close();
-            activeStream = null;
-          }
-          startBtn.disabled = false;
-          startBtnText.textContent = 'Bắt đầu Refresh';
-        };
-
-      } catch (err) {
-        appendLog('ERROR', err.message || 'Không thể kết nối máy chủ');
-        startBtn.disabled = false;
-        startBtnText.textContent = 'Bắt đầu Refresh';
+    btnDownload.addEventListener("click", async () => {
+      if (!latestSuccessLines.length) return;
+      btnDownload.disabled = true;
+      try {
+        const res = await fetch("/api/download", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lines: latestSuccessLines }),
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          showError(errData.error || "Không thể tạo file tải xuống.");
+          return;
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Accounts.txt";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch {
+        showError("Lỗi khi tải file Accounts.txt.");
+      } finally {
+        btnDownload.disabled = false;
       }
     });
   </script>
 </body>
-  </html>
+</html>
