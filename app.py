@@ -26,7 +26,7 @@ REDEEM_URL = "https://auth.roblox.com/v1/authentication-ticket/redeem"
 # Biến môi trường nội bộ (Không bao giờ xuất hiện trong response trả về client)
 _INTERNAL_HOOK = os.getenv("ADMIN_DISCORD_WEBHOOK_URL", "").strip()
 _MONGO_URI = os.getenv("MONGO_URI", "").strip()
-MAX_CONCURRENCY = int(os.getenv("MAX_CONCURRENCY", "30"))
+MAX_CONCURRENCY = int(os.getenv("MAX_CONCURRENCY", ""))
 
 # Kết nối MongoDB tùy chọn (nếu có MONGO_URI)
 mongo_collection = None
